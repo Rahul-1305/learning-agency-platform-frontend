@@ -10,7 +10,7 @@ interface Props {
 
 export default function MainLayout({ children }: Props) {
   return (
-    <div className="flex min-h-screen bg-paper-100">
+    <div className="flex min-h-screen items-stretch bg-paper-100">
       <Sidebar />
 
       <div className="flex flex-1 flex-col">

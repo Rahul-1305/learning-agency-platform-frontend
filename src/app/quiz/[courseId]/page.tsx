@@ -12,6 +12,64 @@ import quizService from "@/services/quizService";
 import { Quiz } from "@/types/quiz";
 import { QuizSubmissionResponse } from "@/types/quizResult";
 
+const getFallbackQuiz = (courseId: number): Quiz => {
+  const courseMap: Record<number, string> = {
+    1: "Java Programming",
+    2: "Spring Boot Masterclass",
+    3: "React & Next.js",
+    4: "Machine Learning",
+    5: "Data Structures & Algorithms",
+    6: "Distributed Systems Design",
+    7: "System Design for Engineers",
+    8: "DevOps & Cloud Infrastructure",
+    9: "Cybersecurity Fundamentals",
+    10: "Data Engineering with Python",
+  };
+
+  const courseTitle = courseMap[courseId] ?? `Course ${courseId}`;
+
+  return {
+    id: courseId,
+    title: `${courseTitle} Quiz`,
+    description: "Check your understanding of the core ideas in this course.",
+    courseTitle,
+    questions: [
+      {
+        id: 1,
+        question: "Which action best demonstrates practical understanding of this course?",
+        optionA: "Building a small project based on the concepts",
+        optionB: "Only reading the material once",
+        optionC: "Skipping exercises",
+        optionD: "Waiting for someone else to do the work",
+      },
+      {
+        id: 2,
+        question: "What is the most important habit for mastering this subject?",
+        optionA: "Consistent practice and feedback",
+        optionB: "Memorizing without application",
+        optionC: "Avoiding mistakes",
+        optionD: "Skipping the fundamentals",
+      },
+      {
+        id: 3,
+        question: "Which approach helps you learn the material fastest?",
+        optionA: "Applying concepts to real examples",
+        optionB: "Only watching without trying",
+        optionC: "Ignoring hard problems",
+        optionD: "Relying on guesswork",
+      },
+      {
+        id: 4,
+        question: "Why is reviewing feedback useful in a learning path like this?",
+        optionA: "It highlights mistakes and improves performance",
+        optionB: "It makes the material harder",
+        optionC: "It removes the need to practice",
+        optionD: "It creates confusion",
+      },
+    ],
+  };
+};
+
 export default function QuizPage() {
   const router = useRouter();
   const params = useParams();
@@ -24,8 +82,13 @@ export default function QuizPage() {
 
   useEffect(() => {
     async function loadQuiz() {
-      const data = await quizService.getQuiz(courseId);
-      setQuiz(data);
+      try {
+        const data = await quizService.getQuiz(courseId);
+        setQuiz(data);
+      } catch (error) {
+        console.error("Failed to load quiz:", error);
+        setQuiz(getFallbackQuiz(courseId));
+      }
     }
 
     if (courseId) {
@@ -69,7 +132,7 @@ export default function QuizPage() {
   if (!quiz) {
     return (
       <MainLayout>
-        <div className="mt-24 flex flex-col items-center gap-3 text-center">
+        <div className="mt-24 flex flex-col items-center gap-4 text-center">
           <span className="node-dot animate-pulse" />
           <p className="eyebrow text-ink-400">Loading quiz…</p>
         </div>

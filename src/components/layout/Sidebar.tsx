@@ -50,7 +50,7 @@ export default function Sidebar() {
   }, []);
 
   return (
-    <aside className="flex h-screen w-64 shrink-0 flex-col bg-ink-900 px-5 py-7 text-paper-50">
+    <aside className="flex min-h-screen w-64 shrink-0 flex-col self-stretch bg-ink-900 px-5 py-7 text-paper-50">
       <div className="px-2">
         <Logo dark />
       </div>
